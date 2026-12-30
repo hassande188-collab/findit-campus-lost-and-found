@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <div>
+    <h1>Campus Lost and Found</h1>
+    <p>Report it, find it, return it.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="cube"><span>🔑</span><span>📱</span><span>🎒</span><span>💳</span><span>🎧</span><span>🧥</span></div>
+  </div>
+</div>
+<form class="card search" method="get">
+  <input name="q" placeholder="Item name" value="{{ request.args.get('q', '') }}">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option {% if request.args.get('category') == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <input name="location" placeholder="Location" value="{{ request.args.get('location', '') }}">
+  <button>Search</button>
+  <a href="/">Show all</a>
+</form>
+<div class="grid">
+  {% for r in reports %}
+    <a class="card item tilt" href="{{ url_for('item', report_id=r.id) }}">
+      {% set status = 'Returned' if r.returned else r.type %}
+      <span class="badge {{ status|lower }}">{{ status }}</span>
+      {% if r.photo %}<img class="photo" src="{{ url_for('static', filename='uploads/' + r.photo) }}" alt="Photo of {{ r.item }}">{% endif %}
+      <h3>{{ r.item }}</h3>
+      <p>{{ r.category }} · {{ r.location }}</p>
+    </a>
+  {% else %}
+    <p>No matching reports.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Messages</h1>
+{% for m in messages %}
+  <div class="card">
+    <p><b>{{ 'You' if m.sender_id == session.user_id else m.sender }}</b>
+       about <a href="{{ url_for('item', report_id=m.report_id) }}">{{ m.item }}</a></p>
+    <p>{{ m.body }}</p>
+    <small>{{ m.created }} UTC</small>
+    {% if m.owner == session.user_id and m.sender_id != session.user_id %}
+      <form class="search" method="post" action="{{ url_for('send_message', report_id=m.report_id) }}">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <input type="hidden" name="to" value="{{ m.sender_id }}">
+        <input name="body" placeholder="Reply" required>
+        <button>Send</button>
+      </form>
+    {% elif m.sender_id != session.user_id %}
+      <p><a href="{{ url_for('item', report_id=m.report_id) }}">Reply</a></p>
+    {% endif %}
+  </div>
+{% else %}
+  <p>No messages yet.</p>
+{% endfor %}
+{% endblock %}

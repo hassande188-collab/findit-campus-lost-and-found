@@ -1,19 +1,39 @@
 # FindIt: Campus Lost & Found
 
-## Project idea
-FindIt is a simple web app where students and staff report lost or found items on campus and reconnect them with their owners.
+FindIt is a web app for reporting lost and found items on campus.
 
 ## Problem
-Lost items are reported through scattered chat groups, notice boards and reception desks. Posts get buried, owners do not know where to look, and finders do not know whom to contact.
+Reports are scattered across chat groups, notice boards and reception desks, so items are hard to return.
 
-## Intended users
-Students, reception/security staff who hold found items, and visitors.
+## Users
+Students, staff and visitors.
 
-## Scope (first version)
-- In: report lost and found items, browse and search, contact through the app, mark as returned, basic moderation.
-- Out: payments, mobile app, GPS tracking, AI image matching.
+## Features
+- Register with an email verification code, then log in
+- Report lost or found items, with an optional photo
+- Search by item name, category and location
+- Message the person who posted an item without sharing phone numbers
+- Mark your own report as returned
 
-## Documents
+## Not built yet
+Hidden identifying detail, new-message email notification and report moderation.
+
+## Technology
+Python, Flask, SQLite, HTML and CSS.
+
+## How to run
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 app.py
+```
+Open http://127.0.0.1:5001
+
+Without email settings, the verification code is shown in the terminal.
+To send it by email, set SMTP_HOST, SMTP_USER and SMTP_PASSWORD before starting. Never save the password in the code.
+
+## Project documents
 - [Product vision](product-vision.md)
 - [Part 1: Personas](personas.md)
 - [Part 2: Scenario](scenarios.md)
@@ -21,9 +41,7 @@ Students, reception/security staff who hold found items, and visitors.
 - [Part 4: Features](features.md)
 
 ## Group members
-| Name |
-|---|
-| Karteek |
-| Dhruv |
-| Hassan |
-| Kolli |
+- Karteek
+- Dhruv
+- Hassan
+- Kolli

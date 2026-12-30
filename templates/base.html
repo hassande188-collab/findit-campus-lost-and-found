@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindIt: Campus Lost and Found</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="/">FindIt</a>
+    <a href="/">Items</a>
+    <a href="/report">Report item</a>
+    {% if session.user_id %}
+      <a href="/messages">Messages</a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <button class="link">Log out ({{ session.name }})</button>
+      </form>
+    {% else %}
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% for note in get_flashed_messages() %}<p class="flash">{{ note }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".item.tilt").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(700px) rotateX(${-y * 16}deg) rotateY(${x * 16}deg) translateY(-6px)`;
+        });
+        card.addEventListener("mouseleave", () => card.style.transform = "");
+      });
+    }
+  </script>
+</body>
+</html>

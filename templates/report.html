@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card narrow" method="post" enctype="multipart/form-data">
+  <h2>Report an item</h2>
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <label>Type <select name="type"><option>Lost</option><option>Found</option></select></label>
+  <label>Item <input name="item" required></label>
+  <label>Category
+    <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+  </label>
+  <label>Location <input name="location" required></label>
+  <label>Description <textarea name="description" rows="3"></textarea></label>
+  <label>Photo (optional) <input type="file" name="photo" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+  <button>Submit</button>
+</form>
+{% endblock %}

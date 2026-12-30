@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  {% set status = 'Returned' if r.returned else r.type %}
+  <span class="badge {{ status|lower }}">{{ status }}</span>
+  <h2>{{ r.item }}</h2>
+  {% if r.photo %}<img class="photo full" src="{{ url_for('static', filename='uploads/' + r.photo) }}" alt="Photo of {{ r.item }}">{% endif %}
+  <p>{{ r.category }} · {{ r.location }}</p>
+  <p>{{ r.description }}</p>
+
+  {% if session.user_id == r.user_id %}
+    {% if not r.returned %}
+      <form method="post" action="{{ url_for('mark_returned', report_id=r.id) }}">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <button>Mark as returned</button>
+      </form>
+    {% endif %}
+  {% elif r.returned %}
+    <p>This item has been returned.</p>
+  {% elif session.user_id %}
+    <form method="post" action="{{ url_for('send_message', report_id=r.id) }}">
+      <input type="hidden" name="token" value="{{ session.token }}">
+      <label>Message <textarea name="body" rows="3" required></textarea></label>
+      <button>Send message</button>
+    </form>
+  {% else %}
+    <p><a href="/login">Log in</a> to send a message.</p>
+  {% endif %}
+</div>
+{% endblock %}
